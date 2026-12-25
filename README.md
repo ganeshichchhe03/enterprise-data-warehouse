@@ -1,217 +1,38 @@
-# 🚀 Data Warehouse & Analytics Project
+Data Architecture
+The data architecture for this project follows Medallion Architecture Bronze, Silver, and Gold layers: Data Architecture
+<img width="2741" height="1385" alt="image" src="https://github.com/user-attachments/assets/71aedeed-68ec-4d50-ba6b-702a1d8e69ad" />
 
-## 📋 Overview
+Bronze Layer: Stores raw data as-is from the source systems. Data is ingested from CSV Files into SQL Server Database.
+Silver Layer: This layer includes data cleansing, standardization, and normalization processes to prepare data for analysis.
+Gold Layer: Houses business-ready data modeled into a star schema required for reporting and analytics.
+📖 Project Overview
+In this project, you:
 
-This project demonstrates the implementation of a modern Data Warehouse using SQL Server. The solution follows the Medallion Architecture (Bronze, Silver, and Gold layers) to transform raw CRM and ERP data into clean, business-ready datasets for reporting and analytics.
+Design the architecture: a modern data warehouse with three layers, bronze, silver and gold.
+Build the ETL pipelines: load the source files and move the data through the layers.
+Model the data: facts and dimensions, ready for reports.
+Analyze it: answer business questions with SQL.
 
-The project covers the complete data warehousing lifecycle, including data ingestion, transformation, cleansing, data quality validation, and analytical modeling.
+🚀 Project Requirements
+Building the Data Warehouse (Data Engineering)
+Objective
+Develop a modern data warehouse using SQL Server to consolidate sales data, enabling analytical reporting and informed decision-making.
 
----
+Specifications
+Data Sources: Import data from two source systems (ERP and CRM) provided as CSV files.
+Data Quality: Cleanse and resolve data quality issues prior to analysis.
+Integration: Combine both sources into a single, user-friendly data model designed for analytical queries.
+Scope: Focus on the latest dataset only; historization of data is not required.
+Documentation: Provide clear documentation of the data model to support both business stakeholders and analytics teams.
+BI: Analytics & Reporting (Data Analysis)
+Objective
+Develop SQL-based analytics to deliver detailed insights into:
 
-## 🎯 Project Objectives
-
-- Build a scalable SQL Server Data Warehouse.
-- Integrate CRM and ERP data sources.
-- Develop automated ETL pipelines using Stored Procedures.
-- Apply data cleansing and transformation rules.
-- Create analytics-ready datasets.
-- Enable business reporting and decision-making.
-
----
-
-## 🏗️ Data Architecture
-
-The project follows the Medallion Architecture pattern:
-
-### Bronze Layer (Raw Data)
-- Loads source data from CSV files.
-- Stores data without business transformations.
-- Preserves original source records.
-- Acts as the landing zone for CRM and ERP datasets.
-
-### Silver Layer (Cleansed Data)
-- Standardizes data formats.
-- Removes duplicates.
-- Handles missing or invalid values.
-- Applies business rules.
-- Performs data quality validation.
-- Creates clean and consistent datasets.
-
-### Gold Layer (Business Layer)
-- Business-ready analytical datasets.
-- Fact and Dimension tables.
-- Star Schema design.
-- Optimized for reporting and analytics.
-
----
-
-## 📊 Data Sources
-
-### CRM Data
-- Customer Information
-- Product Information
-- Sales Transactions
-
-### ERP Data
-- Customer Demographics
-- Customer Location Data
-- Product Category Information
-
----
-
-## ⚙️ ETL Pipeline
-
-The ETL process is implemented using SQL Server Stored Procedures.
-
-### Bronze Layer Processing
-
-The Bronze loading procedure:
-
-- Truncates existing tables.
-- Loads CSV files using BULK INSERT.
-- Imports CRM and ERP source data.
-- Tracks execution duration.
-- Logs processing information.
-- Handles loading errors using TRY-CATCH.
-
-### Silver Layer Processing
-
-The Silver loading procedure performs:
-
-#### Customer Data Transformation
-- Customer deduplication using ROW_NUMBER().
-- Gender normalization.
-- Marital status standardization.
-- Data cleansing and trimming.
-
-#### Product Data Transformation
-- Product category extraction.
-- Product code standardization.
-- Product line mapping.
-- Historical product date handling.
-
-#### Sales Data Validation
-- Invalid date correction.
-- Sales amount validation.
-- Price recalculation.
-- Missing value handling.
-
-#### ERP Data Standardization
-- Customer ID normalization.
-- Country name standardization.
-- Gender normalization.
-- Future date validation.
-
----
-
-## 🧹 Data Quality Checks
-
-The ETL pipeline implements multiple quality controls:
-
-- Duplicate record removal.
-- Null value handling.
-- Invalid date correction.
-- Standardized code mapping.
-- Sales value validation.
-- Customer data cleansing.
-- Country code normalization.
-- Product category standardization.
-
----
-
-## 🗄️ Database Schemas
-
-### Bronze Schema
-
-#### CRM Tables
-- crm_cust_info
-- crm_prd_info
-- crm_sales_details
-
-#### ERP Tables
-- erp_loc_a101
-- erp_cust_az12
-- erp_px_cat_g1v2
-
-### Silver Schema
-
-#### CRM Tables
-- crm_cust_info
-- crm_prd_info
-- crm_sales_details
-
-#### ERP Tables
-- erp_loc_a101
-- erp_cust_az12
-- erp_px_cat_g1v2
-
----
-
-## 🛠️ Technologies Used
-
-- SQL Server
-- SQL Server Management Studio (SSMS)
-- T-SQL
-- Data Warehousing
-- ETL Development
-- Stored Procedures
-- BULK INSERT
-- Data Modeling
-- Git
-- GitHub
-
----
-
-## 📁 Project Structure
-
-```text
-data-warehouse-project/
-│
-├── datasets/
-│   ├── source_crm/
-│   └── source_erp/
-│
-├── scripts/
-│   ├── bronze/
-│   ├── silver/
-│   └── gold/
-│
-├── docs/
-│
-├── README.md
-│
-└── LICENSE
-```
-
----
-
-## 💡 Key Skills Demonstrated
-
-- Data Warehousing
-- SQL Development
-- ETL Pipeline Design
-- Data Cleansing
-- Data Quality Management
-- Data Integration
-- Stored Procedure Development
-- SQL Performance Optimization
-- Data Modeling
-- Business Intelligence Foundations
-
----
-
-## 📈 Business Value
-
-This project transforms raw operational data into a structured analytical platform capable of supporting:
-
-- Customer Analytics
-- Product Analytics
-- Sales Reporting
-- Performance Measurement
-- Business Decision Making
-
----
-
+Customer Behavior
+Product Performance
+Sales Trends
+These insights empower stakeholders with key business metrics, enabling strategic decision-making.
+github readme file
 ## 👨‍💻 Author
 
 **Ganesh Ichchhe**
